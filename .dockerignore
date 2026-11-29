@@ -1,0 +1,11 @@
+.venv/
+.git/
+.gitignore
+.DS_Store
+**/__pycache__/
+**/*.py[cod]
+**/.adk/
+**/.env
+Dockerfile
+.dockerignore
+docker-compose.yml

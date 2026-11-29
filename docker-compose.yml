@@ -1,0 +1,16 @@
+services:
+  search-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: search-agent:latest
+    container_name: search-agent
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./search_agent/.env
+    environment:
+      GOOGLE_APPLICATION_CREDENTIALS: /tmp/adc.json
+    volumes:
+      - ${HOME}/.config/gcloud/application_default_credentials.json:/tmp/adc.json:ro
+    restart: unless-stopped
