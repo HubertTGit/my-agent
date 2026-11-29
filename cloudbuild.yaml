@@ -1,0 +1,19 @@
+steps:
+  # Build the Docker image with commit SHA and latest tags
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-t'
+      - 'europe-central2-docker.pkg.dev/$PROJECT_ID/adk-agent-repo/my-agent:$COMMIT_SHA'
+      - '-t'
+      - 'europe-central2-docker.pkg.dev/$PROJECT_ID/adk-agent-repo/my-agent:latest'
+      - '.'
+
+# Push the images to Artifact Registry
+images:
+  - 'europe-central2-docker.pkg.dev/$PROJECT_ID/adk-agent-repo/my-agent:$COMMIT_SHA'
+  - 'europe-central2-docker.pkg.dev/$PROJECT_ID/adk-agent-repo/my-agent:latest'
+
+# Use Cloud Logging for build logs
+options:
+  logging: CLOUD_LOGGING_ONLY
